@@ -1,0 +1,38 @@
+{% extends "maintemplate.html" %}
+
+{% block content %}
+
+{% for blog in blog %}
+<div class="blog-card">
+<h2>{{ blog.title }}</h2>
+
+  {% if blog.image %}
+    <img src="{{ blog.image.url }}" alt="{{ blog.title }}" style="max-width: 300px;">
+  {% endif %}
+
+  {% if blog.short_text %}
+    <p>{{ blog.short_text }}</p>
+  {% endif %}
+
+  <div>
+    <strong>نویسنده:</strong>
+    {% for w in blog.author.all %}
+      <span>{{ w }}{% if not forloop.last %}، {% endif %}</span>
+    {% empty %}
+      <span>نویسنده ثبت نشده</span>
+    {% endfor %}
+  </div>
+
+  <p><strong>گروه مقاله:</strong> {{ blog.blog_group.get_title_group_display }}</p>
+  <p><strong>تاریخ بروزرسانی:</strong> {{ blog.updated_at|date:"Y/m/d" }}</p>
+  <p><strong>تعداد بازدید:</strong> {{ blog.views_count }}</p>
+
+  <a href="{% url 'blog:blog_detail' blog.id %}" class="btn">مشاهده جزئیات</a>
+
+  {% if blog.pdf_file_text %}
+    <a href="{% url 'blog:download_blog_pdf' blog.id %}" class="btn">دانلود / متن کامل</a>
+  {% endif %}
+</div>
+<hr>
+{% endfor %}
+{% endblock content %}

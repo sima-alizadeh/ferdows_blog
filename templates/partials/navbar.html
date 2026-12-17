@@ -1,0 +1,43 @@
+<ul class="navbar-nav mr-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="#">صفحه اصلی</a>
+  </li>
+
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="gardenDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      معرفی باغ
+    </a>
+    <div class="dropdown-menu text-right" aria-labelledby="gardenDropdown">
+      <a class="dropdown-item" href="#">معرفی باغ</a>
+      <a class="dropdown-item" href="#">تاریخچه</a>
+      <a class="dropdown-item" href="#">مسیر بازدید</a>
+    </div>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="#">گالری</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="#">خاطرات بازدید</a>
+  </li>
+
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="eduDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      آموزش و پژوهش
+    </a>
+    <div class="dropdown-menu text-right" aria-labelledby="eduDropdown">
+      <a class="dropdown-item" href="{% url 'blog:blog_list' %}">صفحه مقاله‌ها</a>
+      <a class="dropdown-item" href="{% url 'blog:blog_detail' 1 %}">صفحه مقاله</a>
+      <a class="dropdown-item" href="{% url 'blog:download_blog_pdf' 1 %}">صفحه دانلود مقاله</a>
+      <div class="dropdown-divider"></div>
+      <a class="dropdown-item" href="#">صفحه اطلاعیه کارگاه‌ها</a>
+      <a class="dropdown-item" href="#">صفحه گزارش کارگاه‌ها</a>
+      <a class="dropdown-item" href="#">صفحه گزارش کارگاه</a>
+    </div>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="#">تماس با ما</a>
+  </li>
+</ul>

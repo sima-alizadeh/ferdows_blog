@@ -1,0 +1,91 @@
+{% extends "maintemplate.html" %}
+
+{% block content %}
+  <h1>{{ blog.title }}</h1>
+
+  {% if blog.image %}
+    <img src="{{ blog.image.url }}" alt="{{ blog.title }}" style="max-width: 350px;">
+  {% endif %}
+
+  {% if blog.text %}
+    <p><strong>چکیده:</strong> {{ blog.text }}</p>
+  {% endif %}
+
+  <p>
+    <strong>گروه:</strong> {{ blog.blog_group }} |
+    <strong>تاریخ انتشار:</strong> {{ blog.published_at|date:"Y/m/d" }} |
+    <strong>تاریخ ثبت:</strong> {{ blog.create_at|date:"Y/m/d" }} |
+    <strong>بازدید:</strong> {{ blog.views_count }}
+  </p>
+
+  {% if blog.keywords %}
+    <p><strong>کلمات کلیدی:</strong> {{ blog.keywords }}</p>
+  {% endif %}
+
+  <p>
+    <strong>نویسندگان:</strong>
+    {% for w in blog.author.all %}
+      {{ w }}{% if not forloop.last %}، {% endif %}
+    {% empty %}
+      ثبت نشده
+    {% endfor %}
+  </p>
+
+  <hr>
+
+  <div>
+    {% for part in page_obj %}
+      <p>{{ part }}</p>
+    {% endfor %}
+  </div>
+
+  <!--Pagination-->
+    <nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-center">
+
+        <!--Previous-->
+        {% if page_obj.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">قبلی</a></li>
+                {% endif %}
+        <!-- Previous-->
+
+        <!--Hellip-->
+        {% if page_obj.number|add:'-4' > 1 %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.number|add:'-5' }}">&hellip;</a></li>
+        {% endif %}
+
+    <!--Pager-->
+    {% for i in page_obj.paginator.page_range %}
+        {% if page_obj.number == i %}
+            <li class="page-item active" aria-current="page">
+                <span class="page-link">
+                    {{ i }}
+                </span>
+            </li>
+        {% elif i > page_obj.number|add:'-5' and i < page_obj.number|add:'5' %}
+            <li class="page-item"><a class="page-link" href="?page={{ i }}">{{ i }}</a></li>
+        {% endif %}
+    {% endfor %}
+    <!--end Pager__>
+
+    <!Hellip-->
+    {% if page_obj.paginator.num_pages > page_obj.number|add:'4' %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.number|add:'5' }}">&hellip;</a></li>
+    {% endif %}
+    <!end Hellip -->
+
+    <!--Next-->
+    {% if page_obj.has_next %}
+        <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.next_page_number }}">بعدی</a>
+        </li>
+    {% else %}
+        <li class="page-item-disabled"><a class="page-link" href="#" tabindex="-1" aria-disabled="True">بعدی</a></li>
+    {% endif %}
+    <!--end Next-->
+    </ul>
+    </nav>
+
+    <!-- end of pagination -->
+{% endblock %}
+
